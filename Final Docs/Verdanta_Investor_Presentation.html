@@ -1,0 +1,400 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Verdanta Capital — Investor Presentation</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;1,300;1,400&family=Outfit:wght@300;400;500;600&family=Courier+Prime:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#060c18;--teal:#00c9b1;--teal-d:rgba(0,201,177,0.08);--teal-m:rgba(0,201,177,0.28);
+  --gold:#c9a84c;--gold-d:rgba(201,168,76,0.07);
+  --white:#edf2f7;--white-d:rgba(237,242,247,0.52);--mid:rgba(237,242,247,0.22);
+  --serif:'Cormorant Garamond',Georgia,serif;--sans:'Outfit',sans-serif;--mono:'Courier Prime',monospace;
+  --glass:rgba(12,22,40,0.52);--gb:rgba(255,255,255,0.07);--gs:0 8px 40px rgba(0,0,0,0.4),0 1px 0 rgba(255,255,255,0.05) inset;
+}
+*{margin:0;padding:0;box-sizing:border-box;}
+html{scroll-behavior:smooth;}
+body{background:var(--bg);color:var(--white);font-family:var(--sans);font-weight:300;overflow-x:hidden;}
+body::before{content:'';position:fixed;inset:0;
+  background:radial-gradient(ellipse 70% 55% at 10% 15%,rgba(0,201,177,0.07) 0%,transparent 60%),
+             radial-gradient(ellipse 50% 45% at 90% 80%,rgba(201,168,76,0.05) 0%,transparent 55%),
+             radial-gradient(ellipse 80% 80% at 50% 50%,rgba(0,25,60,0.5) 0%,transparent 100%);
+  pointer-events:none;z-index:0;}
+body::after{content:'';position:fixed;inset:0;
+  background-image:linear-gradient(rgba(0,201,177,0.02) 1px,transparent 1px),linear-gradient(90deg,rgba(0,201,177,0.02) 1px,transparent 1px);
+  background-size:64px 64px;pointer-events:none;z-index:0;}
+#pb{position:fixed;top:0;left:0;height:2px;background:linear-gradient(to right,var(--teal),rgba(0,201,177,0.3));width:0%;z-index:200;box-shadow:0 0 18px var(--teal);}
+nav{position:fixed;top:0;left:0;right:0;padding:20px 52px;z-index:100;display:flex;align-items:center;justify-content:space-between;background:linear-gradient(to bottom,rgba(6,12,24,0.8),transparent);}
+.nav-logo{font-family:var(--sans);font-size:11px;font-weight:500;letter-spacing:0.3em;color:var(--teal);text-transform:uppercase;}
+.nav-counter{font-family:var(--mono);font-size:11px;color:var(--mid);}
+.glass{background:var(--glass);backdrop-filter:blur(24px) saturate(150%);-webkit-backdrop-filter:blur(24px) saturate(150%);border:1px solid var(--gb);box-shadow:var(--gs);}
+.slide{min-height:100vh;display:flex;flex-direction:column;justify-content:center;position:relative;padding:110px 88px 80px;overflow:hidden;z-index:1;}
+.sn{position:absolute;right:60px;bottom:24px;font-family:var(--serif);font-size:160px;font-weight:300;color:rgba(0,201,177,0.03);letter-spacing:-0.06em;line-height:1;pointer-events:none;user-select:none;}
+.ey{font-family:var(--mono);font-size:10px;letter-spacing:0.35em;color:var(--teal);text-transform:uppercase;margin-bottom:28px;display:flex;align-items:center;gap:14px;}
+.ey::after{content:'';width:40px;height:1px;background:var(--teal-m);}
+.h-huge{font-family:var(--serif);font-size:clamp(80px,10vw,130px);font-weight:300;line-height:0.88;letter-spacing:-0.025em;}
+.h-huge em{color:var(--teal);font-style:italic;}
+.h-large{font-family:var(--serif);font-size:clamp(44px,5.5vw,68px);font-weight:300;line-height:1.04;letter-spacing:-0.015em;margin-bottom:44px;}
+.h-large em{color:var(--teal);font-style:italic;}
+.body{font-size:15px;font-weight:300;line-height:1.88;color:var(--white-d);max-width:600px;}
+.cover{justify-content:space-between;}
+.cover-meta{display:grid;grid-template-columns:repeat(3,1fr);gap:0;border-top:1px solid rgba(0,201,177,0.14);margin-top:72px;}
+.cover-meta-item{padding:28px 0;}
+.cover-meta-item label{font-family:var(--mono);font-size:8px;letter-spacing:0.3em;color:var(--mid);text-transform:uppercase;display:block;margin-bottom:10px;}
+.cover-meta-item span{font-size:14px;font-weight:500;color:var(--white);}
+.divider{width:32px;height:1px;background:var(--teal);margin:18px 0;}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:72px;align-items:start;}
+.three{display:grid;grid-template-columns:1fr 1fr 1fr;gap:36px;align-items:start;}
+
+/* STAT */
+.stat-row{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-top:52px;}
+.stat{padding:24px 20px;position:relative;}
+.stat::before{content:'';position:absolute;top:0;left:0;right:0;height:1px;background:linear-gradient(to right,var(--teal),transparent);}
+.stat.g::before{background:linear-gradient(to right,var(--gold),transparent);}
+.stat-v{font-family:var(--serif);font-size:48px;font-weight:300;color:var(--teal);line-height:1;margin-bottom:8px;}
+.stat.g .stat-v{color:var(--gold);}
+.stat-l{font-family:var(--mono);font-size:8px;letter-spacing:0.18em;color:var(--mid);text-transform:uppercase;line-height:1.6;}
+
+/* PIPELINE CARDS — main feature */
+.pipeline-grid{display:grid;grid-template-columns:1fr 1fr;gap:2px;margin-top:0;}
+.pco{padding:32px 28px;position:relative;overflow:hidden;cursor:default;}
+.pco::before{content:'';position:absolute;top:0;left:0;right:0;height:2px;background:linear-gradient(to right,var(--teal),transparent);}
+.pco-num{font-family:var(--mono);font-size:9px;letter-spacing:0.28em;color:var(--teal);text-transform:uppercase;margin-bottom:16px;}
+.pco-name{font-family:var(--serif);font-size:34px;font-weight:300;color:var(--white);line-height:1;margin-bottom:5px;}
+.pco-sector{font-family:var(--mono);font-size:8px;letter-spacing:0.2em;color:var(--teal);text-transform:uppercase;margin-bottom:16px;}
+.pco-desc{font-size:13px;font-weight:300;color:var(--white-d);line-height:1.75;margin-bottom:18px;}
+.pco-tags{display:flex;gap:8px;flex-wrap:wrap;}
+.ptag{font-family:var(--mono);font-size:8px;letter-spacing:0.1em;color:var(--teal);border:1px solid rgba(0,201,177,0.18);padding:4px 10px;text-transform:uppercase;}
+.pco-finance{font-family:var(--mono);font-size:8px;letter-spacing:0.12em;color:rgba(0,201,177,0.45);margin-top:14px;padding-top:12px;border-top:1px solid rgba(0,201,177,0.08);}
+
+/* FUND PROGRAMME SLIDE */
+.fund-stages{display:flex;flex-direction:column;gap:2px;margin-top:48px;}
+.fs{display:grid;grid-template-columns:200px 1fr auto;gap:24px;align-items:center;padding:22px 28px;position:relative;}
+.fs::before{content:'';position:absolute;left:0;top:0;bottom:0;width:3px;background:var(--teal);}
+.fs.f2::before{background:linear-gradient(to bottom,var(--teal),var(--gold));}
+.fs.f3::before{background:var(--gold);}
+.fs-label{font-family:var(--mono);font-size:8px;letter-spacing:0.22em;color:var(--mid);text-transform:uppercase;line-height:1.5;}
+.fs-name{font-size:15px;font-weight:500;color:var(--white);margin-bottom:4px;}
+.fs-detail{font-size:12px;font-weight:300;color:var(--white-d);line-height:1.6;}
+.fs-size{font-family:var(--serif);font-size:36px;font-weight:300;color:var(--teal);white-space:nowrap;text-align:right;}
+.fs.f2 .fs-size,.fs.f3 .fs-size{color:var(--gold);}
+.fs-min{font-family:var(--mono);font-size:8px;letter-spacing:0.1em;color:var(--mid);text-align:right;margin-top:2px;}
+
+/* STRUCTURE */
+.fs-tier{display:flex;align-items:stretch;gap:0;margin-bottom:2px;}
+.fs-lbl{font-family:var(--mono);font-size:7px;letter-spacing:0.2em;color:var(--mid);text-transform:uppercase;writing-mode:vertical-lr;transform:rotate(180deg);padding:10px 8px;background:rgba(0,201,177,0.03);border:1px solid rgba(0,201,177,0.07);border-right:none;display:flex;align-items:center;justify-content:center;min-width:28px;}
+.fs-content{flex:1;padding:16px 22px;border:1px solid rgba(0,201,177,0.1);display:flex;align-items:center;gap:20px;}
+.fs-content.hl{background:rgba(0,201,177,0.06);border-color:rgba(0,201,177,0.22);}
+.fs-cname{font-size:13px;font-weight:500;color:var(--white);min-width:180px;}
+.fs-cdetail{font-size:12px;font-weight:300;color:var(--white-d);line-height:1.5;}
+.fs-cpct{font-family:var(--mono);font-size:10px;color:var(--teal);margin-left:auto;white-space:nowrap;}
+.conn{width:2px;height:14px;background:rgba(0,201,177,0.2);margin-left:13px;}
+
+/* FLIST */
+.flist{list-style:none;margin-top:24px;}
+.flist li{display:flex;gap:14px;padding:15px 0;border-bottom:1px solid rgba(237,242,247,0.06);font-size:14px;font-weight:300;color:var(--white-d);line-height:1.65;}
+.flist li::before{content:'—';color:var(--teal);font-family:var(--mono);flex-shrink:0;}
+
+/* COMPLIANCE */
+.comp-row{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-top:32px;}
+.comp{padding:20px 16px;border:1px solid rgba(0,201,177,0.1);background:rgba(0,201,177,0.04);}
+.comp-t{font-family:var(--mono);font-size:8px;letter-spacing:0.2em;color:var(--teal);text-transform:uppercase;margin-bottom:10px;}
+.comp-d{font-size:12px;font-weight:300;color:var(--white-d);line-height:1.65;}
+.gpill{display:inline-flex;align-items:center;gap:6px;padding:6px 13px;background:rgba(0,201,177,0.06);border:1px solid rgba(0,201,177,0.16);font-family:var(--mono);font-size:8px;letter-spacing:0.15em;color:var(--teal);text-transform:uppercase;margin:5px 5px 0 0;}
+.gpill::before{content:'◆';font-size:5px;}
+
+/* CTA */
+.cta-row{display:grid;grid-template-columns:repeat(3,1fr);gap:0;border-top:1px solid rgba(0,201,177,0.12);margin-top:52px;}
+.cta-item{padding:28px 0;}
+.cta-item label{font-family:var(--mono);font-size:8px;letter-spacing:0.25em;color:var(--mid);text-transform:uppercase;display:block;margin-bottom:10px;}
+.cta-item span{font-size:14px;font-weight:400;}
+.disc{font-family:var(--mono);font-size:9px;color:rgba(237,242,247,0.18);line-height:1.7;margin-top:36px;max-width:660px;}
+
+.slide>*{opacity:0;transform:translateY(16px);}
+.slide.iv>*{animation:rise 0.6s ease forwards;}
+.slide.iv>*:nth-child(1){animation-delay:.04s}.slide.iv>*:nth-child(2){animation-delay:.12s}
+.slide.iv>*:nth-child(3){animation-delay:.21s}.slide.iv>*:nth-child(4){animation-delay:.3s}
+.slide.iv>*:nth-child(5){animation-delay:.39s}.slide.iv>*:nth-child(6){animation-delay:.48s}
+@keyframes rise{to{opacity:1;transform:translateY(0)}}
+</style>
+</head>
+<body>
+<div id="pb"></div>
+<nav><span class="nav-logo">Verdanta Capital</span><span class="nav-counter" id="sc">01 / 10</span></nav>
+
+<!-- 01 COVER -->
+<section class="slide cover" id="s1">
+  <div class="ey">Investor Presentation · Asset Finance & Clean Technology</div>
+  <div>
+    <div class="h-huge">Clean Tech<br><em>Asset</em><br>Finance</div>
+    <div class="cover-meta">
+      <div class="cover-meta-item"><label>Fund I — Min. Target</label><span>£5M · Asset Finance</span></div>
+      <div class="cover-meta-item"><label>Strategy</label><span>Battery · Geothermal · Data · Construction</span></div>
+      <div class="cover-meta-item"><label>Return</label><span>8% Preferred · Base + 3%</span></div>
+    </div>
+  </div>
+  <div class="sn">01</div>
+</section>
+
+<!-- 02 OPPORTUNITY -->
+<section class="slide" id="s2">
+  <div class="ey">The Opportunity</div>
+  <div class="h-large">Four sectors.<br><em>One</em> capital gap.</div>
+  <div class="two">
+    <div>
+      <p class="body">Clean technology companies in battery storage, geothermal energy, low-carbon construction, and edge data infrastructure share a common bottleneck: proven technology, strong demand, but no fit for traditional bank lending or venture equity. Verdanta Fund I deploys structured asset finance to close that gap.</p>
+      <div class="divider"></div>
+      <p class="body" style="font-size:13px;">Asset finance — not equity. Loans and asset-backed lending secured against hard assets and revenue. Defined returns. Defined collateral. Lower risk profile than venture, higher yield than infrastructure debt.</p>
+    </div>
+    <div>
+      <div class="stat-row" style="margin-top:0;grid-template-columns:1fr 1fr;">
+        <div class="glass stat"><div class="stat-v">4</div><div class="stat-l">Pipeline companies · Fund I targets</div></div>
+        <div class="glass stat g"><div class="stat-v" style="color:var(--gold);">8%</div><div class="stat-l">Preferred annual return</div></div>
+        <div class="glass stat"><div class="stat-v">£75M</div><div class="stat-l">Total minimum AUM across 3 funds</div></div>
+        <div class="glass stat g"><div class="stat-v" style="color:var(--gold);font-size:32px;">Asset<br>Finance</div><div class="stat-l">Not equity · secured lending</div></div>
+      </div>
+    </div>
+  </div>
+  <div class="sn">02</div>
+</section>
+
+<!-- 03 PIPELINE OVERVIEW -->
+<section class="slide" id="s3">
+  <div class="ey">Fund I Pipeline</div>
+  <div class="h-large">Four companies.<br><em>Confirmed</em> pipeline.</div>
+  <div class="pipeline-grid">
+    <div class="glass pco">
+      <div class="pco-num">01 · Battery</div>
+      <div class="pco-name">Veridi</div>
+      <div class="pco-sector">Non-Combustible Battery Systems · BESS</div>
+      <div class="pco-desc">Non-combustible battery technology eliminating the fire risk inherent in conventional lithium-ion systems. Deployable in commercial buildings, industrial sites, and data centres where traditional BESS cannot be installed safely.</div>
+      <div class="pco-tags"><span class="ptag">Non-Combustible</span><span class="ptag">Commercial BESS</span><span class="ptag">Grid Services</span></div>
+      <div class="pco-finance">F1: ASSET FINANCE AGAINST DEPLOYED UNITS · REVENUE-SECURED</div>
+    </div>
+    <div class="glass pco">
+      <div class="pco-num">02 · Energy</div>
+      <div class="pco-name">Ceriphi</div>
+      <div class="pco-sector">Deep Geothermal · Repurposed Oil Wells</div>
+      <div class="pco-desc">Deep geothermal energy from repurposed oil and gas wellbores. Existing infrastructure dramatically reduces development capex vs. new-drill geothermal — delivering zero-emission baseload power at a fraction of the cost.</div>
+      <div class="pco-tags"><span class="ptag">Baseload Energy</span><span class="ptag">Oil Well Repurposing</span><span class="ptag">Zero Emission</span></div>
+      <div class="pco-finance">F1: SECURED FINANCE AGAINST WELLBORE INFRASTRUCTURE · HARD ASSET</div>
+    </div>
+    <div class="glass pco">
+      <div class="pco-num">03 · Construction</div>
+      <div class="pco-name">Ignisium Vaso</div>
+      <div class="pco-sector">Glass Concrete Long Panel · Low-Carbon Build</div>
+      <div class="pco-desc">Advanced glass concrete long panel system replacing conventional poured concrete. Lower embodied carbon, superior structural properties, faster on-site assembly. Addresses growing demand for low-carbon construction at scale.</div>
+      <div class="pco-tags"><span class="ptag">Low Carbon</span><span class="ptag">Glass Concrete</span><span class="ptag">Modular Panels</span></div>
+      <div class="pco-finance">F1: EQUIPMENT FINANCE · CONTRACT ORDER BOOK SECURED</div>
+    </div>
+    <div class="glass pco">
+      <div class="pco-num">04 · Data</div>
+      <div class="pco-name">Live Data / UKRI</div>
+      <div class="pco-sector">Micro Data Centres · Edge Infrastructure · UKRI</div>
+      <div class="pco-desc">Edge micro data centre infrastructure with UKRI co-funding. Distributed compute nodes reducing latency and improving data sovereignty. UKRI backing provides government-validated technology risk mitigation alongside the Verdanta facility.</div>
+      <div class="pco-tags"><span class="ptag">UKRI Co-Funded</span><span class="ptag">Edge Compute</span><span class="ptag">Hard Asset</span></div>
+      <div class="pco-finance">F1: HARDWARE ASSET FINANCE · UKRI CO-FUNDED · HARD COLLATERAL</div>
+    </div>
+  </div>
+  <div class="sn">03</div>
+</section>
+
+<!-- 04 VERIDI DEEP DIVE -->
+<section class="slide" id="s4">
+  <div class="ey">Portfolio Company · 01</div>
+  <div class="two">
+    <div>
+      <div class="h-large" style="margin-bottom:20px;">Veridi<br><em>Non-Combustible</em><br>Battery</div>
+      <p class="body">Conventional lithium-ion battery storage carries an inherent and increasingly regulated fire risk — excluding it from high-density buildings, data centres, and indoor commercial applications. Veridi's non-combustible chemistry removes this liability, opening a significantly larger total addressable market than standard BESS.</p>
+      <ul class="flist">
+        <li>Non-combustible chemistry — no thermal runaway risk</li>
+        <li>Deployable indoors, in basements, and high-density buildings</li>
+        <li>Grid services: peak-shaving, demand response, export</li>
+        <li>Synergy with Ceriphi baseload and Live Data power</li>
+      </ul>
+    </div>
+    <div class="glass" style="padding:32px 28px;">
+      <div style="font-family:var(--mono);font-size:8px;letter-spacing:0.25em;color:var(--teal);text-transform:uppercase;margin-bottom:20px;">Fund I — Finance Structure</div>
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:20px;">
+        <div class="glass stat" style="margin:0;"><div class="stat-v" style="font-size:28px;">Asset</div><div class="stat-l">Finance type · not equity</div></div>
+        <div class="glass stat" style="margin:0;"><div class="stat-v" style="font-size:28px;">Hard</div><div class="stat-l">Collateral · deployed units</div></div>
+        <div class="glass stat" style="margin:0;"><div class="stat-v" style="font-size:28px;">8%</div><div class="stat-l">Target blended return</div></div>
+        <div class="glass stat" style="margin:0;"><div class="stat-v" style="font-size:28px;">TBC</div><div class="stat-l">Min. ticket size</div></div>
+      </div>
+      <p style="font-size:12px;font-weight:300;color:var(--white-d);line-height:1.7;">Finance secured against deployed battery units and grid infrastructure. Revenue-backed lending structure. Equity warrant rights available at Fund II scale-up. Minimum individual investment ticket to be determined following Veridi financial review.</p>
+    </div>
+  </div>
+  <div class="sn">04</div>
+</section>
+
+<!-- 05 CERIPHI DEEP DIVE -->
+<section class="slide" id="s5">
+  <div class="ey">Portfolio Company · 02</div>
+  <div class="two">
+    <div>
+      <div class="h-large" style="margin-bottom:20px;">Ceriphi<br><em>Deep</em><br>Geothermal</div>
+      <p class="body">New-drill deep geothermal carries enormous upfront capex and geological risk. Ceriphi removes both: repurposing existing oil and gas wellbore infrastructure to extract geothermal heat. The wellbore is already there — Ceriphi converts a stranded asset into a zero-emission baseload energy source.</p>
+      <ul class="flist">
+        <li>Repurposed oil wells — dramatically lower capex than new-drill</li>
+        <li>24/7 baseload — not intermittent like solar or wind</li>
+        <li>Zero operational CO₂ emissions</li>
+        <li>EU Taxonomy Climate Change Mitigation aligned</li>
+      </ul>
+    </div>
+    <div class="glass" style="padding:32px 28px;">
+      <div style="font-family:var(--mono);font-size:8px;letter-spacing:0.25em;color:var(--teal);text-transform:uppercase;margin-bottom:20px;">Fund I — Finance Structure</div>
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:20px;">
+        <div class="glass stat" style="margin:0;"><div class="stat-v" style="font-size:28px;">Secured</div><div class="stat-l">Lending · wellbore collateral</div></div>
+        <div class="glass stat" style="margin:0;"><div class="stat-v" style="font-size:28px;">Hard</div><div class="stat-l">Asset · existing infrastructure</div></div>
+        <div class="glass stat" style="margin:0;"><div class="stat-v" style="font-size:28px;">8%</div><div class="stat-l">Target blended return</div></div>
+        <div class="glass stat" style="margin:0;"><div class="stat-v" style="font-size:28px;">TBC</div><div class="stat-l">Min. ticket size</div></div>
+      </div>
+      <p style="font-size:12px;font-weight:300;color:var(--white-d);line-height:1.7;">Secured lending against the wellbore infrastructure and generation equipment as hard asset collateral. Existing asset base significantly reduces lending risk vs. greenfield geothermal projects. UKIIF and BEIS green guarantee aligned. Minimum ticket TBC.</p>
+    </div>
+  </div>
+  <div class="sn">05</div>
+</section>
+
+<!-- 06 IGNISIUM + LIVE DATA -->
+<section class="slide" id="s6">
+  <div class="ey">Portfolio Companies · 03 & 04</div>
+  <div class="h-large">Construction &amp;<br><em>Data Infrastructure</em></div>
+  <div class="two">
+    <div class="glass" style="padding:32px 28px;">
+      <div style="font-family:var(--mono);font-size:8px;letter-spacing:0.25em;color:var(--teal);text-transform:uppercase;margin-bottom:8px;">03 · Construction Materials</div>
+      <div style="font-family:var(--serif);font-size:28px;font-weight:300;color:var(--white);margin-bottom:4px;">Ignisium Vaso</div>
+      <div style="font-family:var(--mono);font-size:8px;letter-spacing:0.16em;color:var(--teal);text-transform:uppercase;margin-bottom:16px;">Glass Concrete Long Panel</div>
+      <p style="font-size:13px;font-weight:300;color:var(--white-d);line-height:1.75;margin-bottom:16px;">Advanced building panel system — glass concrete construction replacing conventional poured concrete. Lower embodied carbon, faster site assembly, superior structural performance. Fund I provides equipment finance against manufacturing tooling and revenue-backed lending secured against the signed contract order book.</p>
+      <ul class="flist" style="margin-top:0;">
+        <li>Low embodied carbon vs. conventional concrete</li>
+        <li>Faster site assembly — labour cost reduction</li>
+        <li>Order book secured revenue backing for lending</li>
+      </ul>
+      <div style="font-family:var(--mono);font-size:8px;color:rgba(0,201,177,0.45);margin-top:14px;padding-top:12px;border-top:1px solid rgba(0,201,177,0.08);">F1: EQUIPMENT + REVENUE-BACKED FINANCE · MIN. TICKET TBC</div>
+    </div>
+    <div class="glass" style="padding:32px 28px;">
+      <div style="font-family:var(--mono);font-size:8px;letter-spacing:0.25em;color:var(--teal);text-transform:uppercase;margin-bottom:8px;">04 · Data Infrastructure</div>
+      <div style="font-family:var(--serif);font-size:28px;font-weight:300;color:var(--white);margin-bottom:4px;">Live Data / UKRI</div>
+      <div style="font-family:var(--mono);font-size:8px;letter-spacing:0.16em;color:var(--teal);text-transform:uppercase;margin-bottom:16px;">Micro Data Centres · Edge · UKRI Co-Funded</div>
+      <p style="font-size:13px;font-weight:300;color:var(--white-d);line-height:1.75;margin-bottom:16px;">Edge micro data centre infrastructure. UKRI co-funding provides government-validated technology risk mitigation. Hard asset collateral — server hardware, racks, cooling, connectivity. Co-located with Veridi BESS for resilient, green-powered operation. Synergy across the entire Fund I portfolio: Veridi powers, Ceriphi provides baseload, Ignisium Vaso builds the enclosure.</p>
+      <ul class="flist" style="margin-top:0;">
+        <li>UKRI co-funding de-risks deployment</li>
+        <li>Hard asset collateral — server hardware</li>
+        <li>Portfolio synergy across all four companies</li>
+      </ul>
+      <div style="font-family:var(--mono);font-size:8px;color:rgba(0,201,177,0.45);margin-top:14px;padding-top:12px;border-top:1px solid rgba(0,201,177,0.08);">F1: HARDWARE ASSET FINANCE · UKRI CO-FUNDED · MIN. TICKET TBC</div>
+    </div>
+  </div>
+  <div class="sn">06</div>
+</section>
+
+<!-- 07 PORTFOLIO SYNERGY -->
+<section class="slide" id="s7">
+  <div class="ey">Portfolio Coherence</div>
+  <div class="h-large">Four companies.<br><em>One</em> ecosystem.</div>
+  <p class="body" style="max-width:800px;">The Fund I portfolio is not four unrelated bets. Each company solves a different layer of the same problem — and each generates demand for the others. This cross-portfolio synergy is a structural advantage that Verdanta Capital is uniquely positioned to identify and finance.</p>
+  <div class="three" style="margin-top:48px;">
+    <div class="glass" style="padding:24px 20px;">
+      <div style="font-family:var(--mono);font-size:8px;letter-spacing:0.2em;color:var(--teal);text-transform:uppercase;margin-bottom:12px;">Energy Layer</div>
+      <p style="font-size:13px;font-weight:300;color:var(--white-d);line-height:1.7;"><strong style="color:var(--white);">Ceriphi</strong> provides zero-emission baseload power. <strong style="color:var(--white);">Veridi</strong> stores and dispatches it. Together they create a self-contained green energy infrastructure that powers the data centres and reduces grid dependency across every site.</p>
+    </div>
+    <div class="glass" style="padding:24px 20px;">
+      <div style="font-family:var(--mono);font-size:8px;letter-spacing:0.2em;color:var(--teal);text-transform:uppercase;margin-bottom:12px;">Data Layer</div>
+      <p style="font-size:13px;font-weight:300;color:var(--white-d);line-height:1.7;"><strong style="color:var(--white);">Live Data / UKRI</strong> micro data centres deploy at the edge — requiring precisely the kind of reliable, compact, non-combustible power storage that <strong style="color:var(--white);">Veridi</strong> provides. UKRI backing validates the technology for LP reporting.</p>
+    </div>
+    <div class="glass" style="padding:24px 20px;">
+      <div style="font-family:var(--mono);font-size:8px;letter-spacing:0.2em;color:var(--teal);text-transform:uppercase;margin-bottom:12px;">Built Environment</div>
+      <p style="font-size:13px;font-weight:300;color:var(--white-d);line-height:1.7;"><strong style="color:var(--white);">Ignisium Vaso</strong> panels create the low-carbon building envelopes into which Veridi, Ceriphi, and Live Data infrastructure are installed. Lower construction cost means more capital available for technology deployment.</p>
+    </div>
+  </div>
+  <div class="sn">07</div>
+</section>
+
+<!-- 08 FUND PROGRAMME -->
+<section class="slide" id="s8">
+  <div class="ey">Fund Programme</div>
+  <div class="h-large">Three funds.<br><em>Minimum</em> targets.</div>
+  <p class="body" style="margin-bottom:4px;">All fund sizes are minimums — uncapped subject to LP appetite. Third-party LPs introduced from Fund II. Fund III opens full M&amp;A mechanics.</p>
+  <div class="fund-stages">
+    <div class="glass fs">
+      <div class="fs-label">Fund I<br>Asset Finance<br>Oliver 100% LP</div>
+      <div>
+        <div class="fs-name">Verdanta Fund I LP — Asset Finance</div>
+        <div class="fs-detail">Structured asset finance into Veridi, Ceriphi, Ignisium Vaso, Live Data / UKRI. Not equity. Secured lending against hard assets and revenue. 8% preferred annual return. 2% mgmt fee → ManageCo.</div>
+      </div>
+      <div><div class="fs-size">Min. £5M</div><div class="fs-min">Uncapped · Oliver 100% LP</div></div>
+    </div>
+    <div class="glass fs f2">
+      <div class="fs-label" style="color:rgba(201,168,76,0.5);">Fund II<br>Scale Debt<br>3rd Party LPs</div>
+      <div>
+        <div class="fs-name">Verdanta Fund II LP — Scale Debt Capital</div>
+        <div class="fs-detail">Expanded debt capital facility. 3rd party institutional LPs and family offices introduced. Scale lending to proven Fund I portfolio. Potential equity warrants alongside debt. Larger ticket sizes.</div>
+      </div>
+      <div><div class="fs-size">Min. £20M</div><div class="fs-min">Uncapped · 3rd party LPs</div></div>
+    </div>
+    <div class="glass fs f3">
+      <div class="fs-label" style="color:rgba(201,168,76,0.5);">Fund III<br>M&amp;A<br>Institutional</div>
+      <div>
+        <div class="fs-name">Verdanta Ventures LP — Mergers &amp; Acquisitions</div>
+        <div class="fs-detail">Majority stakes, acquisitions, sector consolidation. Full PE mechanics. Institutional LPs, pension funds, sovereign wealth. 3.0× MOIC / 22%+ IRR target. 25% carry above 1.5× DPI. 7-year fund life.</div>
+      </div>
+      <div><div class="fs-size">Min. £50M</div><div class="fs-min">Uncapped · institutional LPs</div></div>
+    </div>
+  </div>
+  <div class="sn">08</div>
+</section>
+
+<!-- 09 GREEN FINANCE -->
+<section class="slide" id="s9">
+  <div class="ey">Green Finance Framework</div>
+  <div class="h-large">Institutional<br><em>framework</em> alignment</div>
+  <p class="body" style="max-width:780px;">The Fund I portfolio is structured to qualify across all major UK and EU green finance frameworks simultaneously — enabling preferential cost of capital and broader LP distribution rights.</p>
+  <div class="comp-row">
+    <div class="comp"><div class="comp-t">UKIIF</div><div class="comp-d">UK Infrastructure Investment Fund. Green loan at Base + 3%. Primary capital channel for Fund I alongside Oliver's anchor commitment.</div></div>
+    <div class="comp"><div class="comp-t">BEIS Guarantee</div><div class="comp-d">Green guarantee for BESS (Veridi) and geothermal (Ceriphi). Reduces effective capital at risk per deployment across Fund I.</div></div>
+    <div class="comp"><div class="comp-t">EU Taxonomy</div><div class="comp-d">Portfolio aligned across Climate Change Mitigation and Circular Economy. Required for Oliver's Portuguese LP distribution and broader EU institutional access.</div></div>
+    <div class="comp"><div class="comp-t">UKRI</div><div class="comp-d">Live Data / UKRI co-funding provides government-validated technology risk mitigation — directly improves LP risk-adjusted return profile.</div></div>
+  </div>
+  <div style="margin-top:24px;">
+    <span class="gpill">EU Taxonomy</span>
+    <span class="gpill">UKIIF Aligned</span>
+    <span class="gpill">BEIS Guarantee</span>
+    <span class="gpill">UKRI Co-Funded</span>
+    <span class="gpill">UK SDR</span>
+    <span class="gpill">AIFM Portugal</span>
+  </div>
+  <div class="sn">09</div>
+</section>
+
+<!-- 10 CTA -->
+<section class="slide" id="s10">
+  <div class="ey">Next Steps</div>
+  <div class="h-huge">Four companies.<br><em>One</em> close.</div>
+  <p class="body" style="font-size:17px;max-width:540px;margin-top:32px;">Verdanta Fund I is open for LP commitments. Minimum target £5M — uncapped. Initial close Q3 2026. Full asset finance term sheets, company profiles, and LP agreement available on request.</p>
+  <div class="cta-row">
+    <div class="cta-item"><label>Fund Manager</label><span>Verdanta Capital Management Lda</span></div>
+    <div class="cta-item"><label>Founding Partners</label><span>Oliver Bennett · Fenton & Partners LLP</span></div>
+    <div class="cta-item"><label>Initial Close</label><span>Q3 2026 · Min. £5M</span></div>
+  </div>
+  <div class="disc">This presentation is for information purposes only and does not constitute an offer to sell securities or an invitation to invest. All fund sizes are stated minimums and may be exceeded subject to LP appetite. Minimum individual investment tickets are TBC pending financial review of each portfolio company. Intended for sophisticated and institutional investors only. Verdanta Capital Management Lda — Draft, April 2026.</div>
+  <div class="sn">10</div>
+</section>
+
+<script>
+function up(){
+  const s=window.scrollY,d=document.documentElement.scrollHeight-window.innerHeight;
+  document.getElementById('pb').style.width=(s/d*100)+'%';
+  const slides=document.querySelectorAll('.slide');
+  let cur=1;
+  slides.forEach((el,i)=>{if(el.getBoundingClientRect().top<=window.innerHeight*0.5)cur=i+1;});
+  document.getElementById('sc').textContent=String(cur).padStart(2,'0')+' / '+String(slides.length).padStart(2,'0');
+}
+const obs=new IntersectionObserver(e=>e.forEach(en=>{if(en.isIntersecting)en.target.classList.add('iv');}),{threshold:0.1});
+document.querySelectorAll('.slide').forEach(s=>obs.observe(s));
+window.addEventListener('scroll',up,{passive:true});
+up();
+</script>
+</body>
+</html>

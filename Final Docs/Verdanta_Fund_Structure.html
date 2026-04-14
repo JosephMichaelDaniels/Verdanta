@@ -1,0 +1,647 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Verdanta Capital — Fund Structure</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;1,300;1,400&family=Outfit:wght@300;400;500;600&family=Courier+Prime:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#050b16;
+  --teal:#00c9b1;--teal-d:rgba(0,201,177,0.07);--teal-m:rgba(0,201,177,0.25);
+  --gold:#c9a84c;--gold-d:rgba(201,168,76,0.08);--gold-m:rgba(201,168,76,0.28);
+  --white:#edf2f7;--white-d:rgba(237,242,247,0.5);--mid:rgba(237,242,247,0.2);
+  --serif:'Cormorant Garamond',Georgia,serif;
+  --sans:'Outfit',sans-serif;
+  --mono:'Courier Prime',monospace;
+  --glass:rgba(10,20,38,0.58);--gb:rgba(255,255,255,0.065);
+  --gs:0 8px 48px rgba(0,0,0,0.45),0 1px 0 rgba(255,255,255,0.055) inset;
+}
+*{margin:0;padding:0;box-sizing:border-box;}
+html{scroll-behavior:smooth;}
+body{background:var(--bg);color:var(--white);font-family:var(--sans);font-weight:300;min-height:100vh;overflow-x:hidden;}
+body::before{content:'';position:fixed;inset:0;
+  background:radial-gradient(ellipse 70% 50% at 12% 18%,rgba(0,201,177,0.055) 0%,transparent 60%),
+             radial-gradient(ellipse 55% 45% at 88% 78%,rgba(201,168,76,0.045) 0%,transparent 55%),
+             radial-gradient(ellipse 90% 90% at 50% 50%,rgba(0,20,50,0.55) 0%,transparent 100%);
+  pointer-events:none;z-index:0;}
+body::after{content:'';position:fixed;inset:0;
+  background-image:linear-gradient(rgba(0,201,177,0.016) 1px,transparent 1px),linear-gradient(90deg,rgba(0,201,177,0.016) 1px,transparent 1px);
+  background-size:64px 64px;pointer-events:none;z-index:0;}
+.glass{background:var(--glass);backdrop-filter:blur(22px) saturate(145%);-webkit-backdrop-filter:blur(22px) saturate(145%);border:1px solid var(--gb);box-shadow:var(--gs);}
+.wrap{position:relative;z-index:1;max-width:1280px;margin:0 auto;padding:0 44px 100px;}
+
+header{padding:60px 0 52px;border-bottom:1px solid rgba(255,255,255,0.055);margin-bottom:52px;display:flex;align-items:flex-end;justify-content:space-between;}
+.h-eye{font-family:var(--mono);font-size:9px;letter-spacing:0.38em;color:var(--teal);text-transform:uppercase;margin-bottom:18px;display:flex;align-items:center;gap:12px;}
+.h-eye::before{content:'';width:28px;height:1px;background:var(--teal-m);}
+.h-title{font-family:var(--serif);font-size:clamp(48px,6vw,80px);font-weight:300;line-height:0.92;letter-spacing:-0.02em;}
+.h-title em{color:var(--teal);font-style:italic;}
+.h-right{text-align:right;}
+.h-date{font-family:var(--mono);font-size:9px;letter-spacing:0.15em;color:var(--mid);margin-bottom:8px;}
+.h-conf{font-family:var(--mono);font-size:8px;letter-spacing:0.22em;color:var(--teal);text-transform:uppercase;border:1px solid var(--teal-m);padding:6px 12px;}
+
+.strip{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-bottom:52px;}
+.si{padding:22px 20px;position:relative;}
+.si::before{content:'';position:absolute;top:0;left:0;right:0;height:1px;background:linear-gradient(to right,var(--teal),transparent);}
+.si.g::before{background:linear-gradient(to right,var(--gold),transparent);}
+.si-label{font-family:var(--mono);font-size:8px;letter-spacing:0.26em;color:var(--mid);text-transform:uppercase;margin-bottom:10px;}
+.si-value{font-family:var(--serif);font-size:30px;font-weight:300;color:var(--teal);line-height:1;margin-bottom:4px;}
+.si.g .si-value{color:var(--gold);}
+.si-detail{font-size:11px;font-weight:300;color:var(--white-d);line-height:1.55;}
+
+.slabel{font-family:var(--mono);font-size:9px;letter-spacing:0.35em;color:var(--teal);text-transform:uppercase;margin-bottom:20px;display:flex;align-items:center;gap:12px;}
+.slabel::after{content:'';width:36px;height:1px;background:var(--teal-m);}
+
+/* MAP */
+.map-wrap{padding:36px 32px 28px;position:relative;margin-bottom:52px;}
+#tt{position:absolute;background:rgba(6,14,28,0.95);backdrop-filter:blur(16px);border:1px solid var(--teal-m);padding:14px 18px;max-width:280px;pointer-events:none;opacity:0;transition:opacity 0.18s;z-index:20;font-size:12px;font-weight:300;color:var(--white-d);line-height:1.65;}
+#tt.show{opacity:1;}
+#tt strong{display:block;font-family:var(--mono);font-size:8px;letter-spacing:0.22em;color:var(--teal);text-transform:uppercase;margin-bottom:6px;}
+svg#map{width:100%;overflow:visible;display:block;}
+.mn{cursor:pointer;}
+.mn rect{transition:filter 0.2s;}
+.mn:hover rect{filter:brightness(1.22);}
+
+/* TIERS */
+.tiers{display:flex;flex-direction:column;gap:12px;margin-bottom:52px;}
+.tier-row{display:grid;grid-template-columns:120px 1fr;}
+.tb{display:flex;flex-direction:column;align-items:center;justify-content:center;padding:16px 8px;background:rgba(0,201,177,0.04);border:1px solid rgba(0,201,177,0.08);border-right:none;}
+.tb-num{font-family:var(--serif);font-size:32px;font-weight:300;color:rgba(0,201,177,0.22);line-height:1;}
+.tb-lbl{font-family:var(--mono);font-size:7px;letter-spacing:0.2em;color:var(--mid);text-transform:uppercase;margin-top:4px;text-align:center;}
+.tc{padding:20px 28px;border-left:2px solid var(--teal);}
+.tc.g{border-left-color:var(--gold);}
+.tc-name{font-size:15px;font-weight:500;color:var(--white);margin-bottom:3px;}
+.tc-sub{font-family:var(--mono);font-size:8px;letter-spacing:0.18em;color:var(--teal);text-transform:uppercase;margin-bottom:10px;}
+.tc.g .tc-sub{color:var(--gold);}
+.tc-desc{font-size:13px;font-weight:300;color:var(--white-d);line-height:1.7;max-width:780px;}
+.tags{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px;}
+.tag{font-family:var(--mono);font-size:8px;letter-spacing:0.1em;color:var(--teal);border:1px solid rgba(0,201,177,0.18);padding:3px 10px;text-transform:uppercase;}
+.tag.g{color:var(--gold);border-color:rgba(201,168,76,0.2);}
+.conn-v{width:2px;height:18px;background:linear-gradient(to bottom,var(--teal-m),transparent);margin-left:59px;}
+
+/* FUND PROGRAMME */
+.fund-prog{display:flex;flex-direction:column;gap:3px;margin-bottom:52px;}
+
+.fp{display:grid;grid-template-columns:280px 1fr;gap:0;}
+.fp-left{padding:28px 24px;position:relative;overflow:hidden;}
+.fp-left::before{content:'';position:absolute;top:0;left:0;bottom:0;width:3px;background:var(--teal);}
+.fp.f2 .fp-left::before{background:linear-gradient(to bottom,var(--teal),var(--gold));}
+.fp.f3 .fp-left::before{background:var(--gold);}
+.fp-fund-num{font-family:var(--mono);font-size:8px;letter-spacing:0.3em;color:var(--teal);text-transform:uppercase;margin-bottom:12px;}
+.fp.f2 .fp-fund-num,.fp.f3 .fp-fund-num{color:var(--gold);}
+.fp-fund-name{font-family:var(--serif);font-size:26px;font-weight:300;color:var(--white);line-height:1.1;margin-bottom:6px;}
+.fp-fund-size{font-family:var(--serif);font-size:44px;font-weight:300;color:var(--teal);line-height:1;margin-bottom:4px;}
+.fp.f2 .fp-fund-size,.fp.f3 .fp-fund-size{color:var(--gold);}
+.fp-fund-min{font-family:var(--mono);font-size:8px;letter-spacing:0.14em;color:var(--mid);}
+.fp-terms{display:flex;flex-direction:column;gap:5px;margin-top:16px;padding-top:16px;border-top:1px solid rgba(237,242,247,0.05);}
+.fp-term{font-family:var(--mono);font-size:9px;letter-spacing:0.1em;color:var(--mid);display:flex;gap:8px;}
+.fp-term span{color:var(--teal);}
+.fp.f2 .fp-term span,.fp.f3 .fp-term span{color:var(--gold);}
+
+.fp-right{padding:20px 24px;border-left:1px solid rgba(255,255,255,0.05);}
+.fp-right-label{font-family:var(--mono);font-size:8px;letter-spacing:0.25em;color:var(--mid);text-transform:uppercase;margin-bottom:14px;}
+.fp-companies{display:grid;grid-template-columns:repeat(2,1fr);gap:2px;}
+.fp.f3 .fp-companies{grid-template-columns:1fr;}
+.fpc{padding:16px 18px;position:relative;}
+.fpc::before{content:'';position:absolute;top:0;left:0;right:0;height:1px;background:linear-gradient(to right,var(--teal),transparent);}
+.fp.f2 .fpc::before,.fp.f3 .fpc::before{background:linear-gradient(to right,var(--gold),transparent);}
+.fpc-name{font-family:var(--serif);font-size:18px;font-weight:300;color:var(--white);margin-bottom:3px;}
+.fpc-sector{font-family:var(--mono);font-size:8px;letter-spacing:0.15em;color:var(--teal);text-transform:uppercase;margin-bottom:8px;}
+.fp.f2 .fpc-sector,.fp.f3 .fpc-sector{color:var(--gold);}
+.fpc-desc{font-size:12px;font-weight:300;color:var(--white-d);line-height:1.65;}
+.fpc-caveat{font-family:var(--mono);font-size:8px;letter-spacing:0.08em;color:rgba(0,201,177,0.4);margin-top:8px;}
+.fp.f2 .fpc-caveat,.fp.f3 .fpc-caveat{color:rgba(201,168,76,0.4);}
+
+/* PIPELINE DETAIL */
+.pipeline{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:52px;}
+.pco{padding:28px 24px;position:relative;overflow:hidden;}
+.pco::before{content:'';position:absolute;top:0;left:0;right:0;height:2px;background:linear-gradient(to right,var(--teal),transparent);}
+.pco-num{font-family:var(--mono);font-size:8px;letter-spacing:0.25em;color:var(--teal);text-transform:uppercase;margin-bottom:14px;}
+.pco-name{font-family:var(--serif);font-size:28px;font-weight:300;color:var(--white);line-height:1.05;margin-bottom:5px;}
+.pco-sector{font-family:var(--mono);font-size:8px;letter-spacing:0.18em;color:var(--teal);text-transform:uppercase;margin-bottom:16px;}
+.pco-desc{font-size:13px;font-weight:300;color:var(--white-d);line-height:1.75;margin-bottom:18px;}
+.pco-metrics{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;}
+.pm{background:rgba(0,201,177,0.05);border:1px solid rgba(0,201,177,0.1);padding:12px 14px;}
+.pm-v{font-family:var(--serif);font-size:22px;font-weight:300;color:var(--teal);line-height:1;margin-bottom:3px;}
+.pm-l{font-family:var(--mono);font-size:7px;letter-spacing:0.12em;color:var(--mid);text-transform:uppercase;}
+.pco-finance{font-family:var(--mono);font-size:8px;letter-spacing:0.12em;color:rgba(0,201,177,0.5);margin-top:14px;padding-top:12px;border-top:1px solid rgba(0,201,177,0.08);}
+
+/* FEE FLOW */
+.fee-flow{display:flex;flex-direction:column;gap:2px;margin-bottom:52px;}
+.ff{display:grid;grid-template-columns:100px 1fr auto;gap:18px;align-items:center;padding:18px 22px;position:relative;}
+.ff::before{content:'';position:absolute;left:0;top:0;bottom:0;width:2px;background:var(--teal);}
+.ff.g::before{background:var(--gold);}
+.ff-lbl{font-family:var(--mono);font-size:8px;letter-spacing:0.2em;color:var(--mid);text-transform:uppercase;line-height:1.4;}
+.ff-name{font-size:13px;font-weight:500;color:var(--white);margin-bottom:3px;}
+.ff-detail{font-size:11px;font-weight:300;color:var(--white-d);line-height:1.55;}
+.ff-amt{font-family:var(--serif);font-size:22px;font-weight:300;color:var(--teal);white-space:nowrap;text-align:right;}
+.ff.g .ff-amt{color:var(--gold);}
+.ff-arr{padding-left:114px;}
+.ff-arr-line{width:2px;height:16px;background:linear-gradient(to bottom,var(--teal-m),transparent);}
+
+/* OPEN ITEMS */
+.oi-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:52px;}
+.oi{padding:24px;}
+.oi-badge{font-family:var(--mono);font-size:8px;letter-spacing:0.22em;text-transform:uppercase;margin-bottom:10px;}
+.oi-badge.t{color:var(--teal);}
+.oi-badge.g{color:var(--gold);}
+.oi-text{font-size:12px;font-weight:300;color:var(--white-d);line-height:1.72;}
+
+.disc{font-family:var(--mono);font-size:8px;color:rgba(237,242,247,0.15);line-height:1.8;padding:24px 28px;border-top:1px solid rgba(255,255,255,0.05);margin-top:12px;}
+
+.fu{opacity:0;transform:translateY(18px);}
+.fu.vis{animation:ru 0.6s ease forwards;}
+@keyframes ru{to{opacity:1;transform:translateY(0);}}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<!-- HEADER -->
+<header class="fu">
+  <div>
+    <div class="h-eye">Fund Structuring Document · Draft v1.2 · April 2026</div>
+    <div class="h-title">Verdanta<br><em>Capital</em></div>
+  </div>
+  <div class="h-right">
+    <div class="h-date">Strictly Confidential</div>
+    <div class="h-conf">Internal Use Only</div>
+  </div>
+</header>
+
+<!-- STRIP -->
+<div class="strip fu">
+  <div class="glass si">
+    <div class="si-label">Structure</div>
+    <div class="si-value" style="font-size:18px;line-height:1.3;">PT HoldCo<br>+ ManageCo</div>
+    <div class="si-detail">Portugal-domiciled. EU gateway. AIFM regulated. All mgmt fees received by ManageCo.</div>
+  </div>
+  <div class="glass si g">
+    <div class="si-label">Fund I — Asset Finance</div>
+    <div class="si-value" style="color:var(--gold);">Min. £5M</div>
+    <div class="si-detail">Oliver seeds 100%. Structured asset finance into pipeline companies. 8% p.a. return. Uncapped.</div>
+  </div>
+  <div class="glass si">
+    <div class="si-label">Fund II — Scale Debt</div>
+    <div class="si-value">Min. £20M</div>
+    <div class="si-detail">3rd party LPs introduced. Expanded debt capital. Scale lending + potential equity warrants. Uncapped.</div>
+  </div>
+  <div class="glass si g">
+    <div class="si-label">Fund III — M&amp;A</div>
+    <div class="si-value" style="color:var(--gold);">Min. £50M</div>
+    <div class="si-detail">Acquisitions. Majority stakes. Sector consolidation. Institutional LPs. Full PE mechanics. Uncapped.</div>
+  </div>
+</div>
+
+<!-- GROUP MAP -->
+<div class="slabel">Dynamic Group Map · Click any node for detail</div>
+<div class="glass map-wrap fu">
+  <div id="tt"></div>
+  <svg id="map" viewBox="0 0 1100 740" preserveAspectRatio="xMidYMid meet">
+    <defs>
+      <marker id="at" markerWidth="7" markerHeight="7" refX="5" refY="3" orient="auto"><path d="M0,0 L0,6 L7,3z" fill="rgba(0,201,177,0.8)"/></marker>
+      <marker id="ag" markerWidth="7" markerHeight="7" refX="5" refY="3" orient="auto"><path d="M0,0 L0,6 L7,3z" fill="rgba(201,168,76,0.8)"/></marker>
+      <marker id="aw" markerWidth="7" markerHeight="7" refX="5" refY="3" orient="auto"><path d="M0,0 L0,6 L7,3z" fill="rgba(237,242,247,0.3)"/></marker>
+      <filter id="gt"><feGaussianBlur stdDeviation="3" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+      <filter id="gg"><feGaussianBlur stdDeviation="2.5" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+      <!-- animation paths -->
+      <path id="pa" d="M550,168 L550,250"/>
+      <path id="pb" d="M550,330 L550,412"/>
+      <path id="pc" d="M440,492 L205,572"/>
+      <path id="pd" d="M503,492 L403,572"/>
+      <path id="pe" d="M597,492 L697,572"/>
+      <path id="pf" d="M660,492 L895,572"/>
+      <path id="pg" d="M670,290 C 750,248 855,245 890,258"/>
+      <!-- gradients -->
+      <linearGradient id="gh" x1="0%" y1="0%" x2="0%" y2="100%"><stop offset="0%" style="stop-color:rgba(0,201,177,0.2)"/><stop offset="100%" style="stop-color:rgba(0,201,177,0.06)"/></linearGradient>
+      <linearGradient id="gd" x1="0%" y1="0%" x2="0%" y2="100%"><stop offset="0%" style="stop-color:rgba(12,26,50,0.92)"/><stop offset="100%" style="stop-color:rgba(6,12,26,0.92)"/></linearGradient>
+      <linearGradient id="gg2" x1="0%" y1="0%" x2="0%" y2="100%"><stop offset="0%" style="stop-color:rgba(201,168,76,0.18)"/><stop offset="100%" style="stop-color:rgba(201,168,76,0.06)"/></linearGradient>
+      <linearGradient id="gs" x1="0%" y1="0%" x2="0%" y2="100%"><stop offset="0%" style="stop-color:rgba(14,28,54,0.9)"/><stop offset="100%" style="stop-color:rgba(7,15,32,0.9)"/></linearGradient>
+    </defs>
+
+    <!-- ownership lines -->
+    <line x1="215" y1="128" x2="403" y2="128" stroke="rgba(237,242,247,0.18)" stroke-width="1" stroke-dasharray="3,5" marker-end="url(#aw)"/>
+    <line x1="885" y1="128" x2="697" y2="128" stroke="rgba(237,242,247,0.18)" stroke-width="1" stroke-dasharray="3,5" marker-end="url(#aw)"/>
+    <!-- holdco to manageco -->
+    <line x1="550" y1="168" x2="550" y2="248" stroke="rgba(0,201,177,0.5)" stroke-width="1.5" marker-end="url(#at)"/>
+    <!-- manageco to fund I -->
+    <line x1="550" y1="328" x2="550" y2="410" stroke="rgba(0,201,177,0.4)" stroke-width="1.5" marker-end="url(#at)"/>
+    <!-- mgmt fee arc -->
+    <path d="M 672,290 C 752,248 856,244 892,258" fill="none" stroke="rgba(201,168,76,0.5)" stroke-width="1.5" stroke-dasharray="5,4" marker-end="url(#ag)"/>
+    <rect x="892" y="245" width="162" height="26" rx="1" fill="rgba(201,168,76,0.08)" stroke="rgba(201,168,76,0.22)" stroke-width="1"/>
+    <text x="973" y="262" font-family="'Courier Prime'" font-size="8.5" fill="rgba(201,168,76,0.75)" text-anchor="middle" letter-spacing="1.5">2% MGMT FEE ↑</text>
+    <!-- Oliver seeds Fund I -->
+    <path d="M 120,208 L 120,450 L 428,450" fill="none" stroke="rgba(201,168,76,0.28)" stroke-width="1.5" stroke-dasharray="5,4" marker-end="url(#ag)"/>
+    <text x="78" y="330" font-family="'Courier Prime'" font-size="8" fill="rgba(201,168,76,0.42)" text-anchor="middle" letter-spacing="0.5" transform="rotate(-90,78,330)">OLI SEEDS F1</text>
+    <!-- fund I to portfolio companies -->
+    <line x1="445" y1="490" x2="220" y2="570" stroke="rgba(0,201,177,0.35)" stroke-width="1.5" marker-end="url(#at)"/>
+    <line x1="503" y1="490" x2="412" y2="570" stroke="rgba(0,201,177,0.35)" stroke-width="1.5" marker-end="url(#at)"/>
+    <line x1="597" y1="490" x2="688" y2="570" stroke="rgba(0,201,177,0.35)" stroke-width="1.5" marker-end="url(#at)"/>
+    <line x1="655" y1="490" x2="886" y2="570" stroke="rgba(0,201,177,0.35)" stroke-width="1.5" marker-end="url(#at)"/>
+    <!-- 3rd party future -->
+    <line x1="550" y1="700" x2="550" y2="494" stroke="rgba(237,242,247,0.1)" stroke-width="1.5" stroke-dasharray="4,6" marker-end="url(#aw)"/>
+    <text x="568" y="660" font-family="'Courier Prime'" font-size="8" fill="rgba(237,242,247,0.2)">3RD PARTY LPs</text>
+    <text x="568" y="671" font-family="'Courier Prime'" font-size="8" fill="rgba(237,242,247,0.2)">FUND II &amp; III</text>
+
+    <!-- ANIMATED DOTS -->
+    <circle r="4" fill="var(--teal)" filter="url(#gt)" opacity="0.88"><animateMotion dur="1.8s" repeatCount="indefinite" begin="0s"><mpath href="#pa"/></animateMotion></circle>
+    <circle r="3" fill="var(--teal)" filter="url(#gt)" opacity="0.5"><animateMotion dur="1.8s" repeatCount="indefinite" begin="0.7s"><mpath href="#pa"/></animateMotion></circle>
+    <circle r="4" fill="var(--teal)" filter="url(#gt)" opacity="0.82"><animateMotion dur="1.8s" repeatCount="indefinite" begin="0.2s"><mpath href="#pb"/></animateMotion></circle>
+    <circle r="3" fill="var(--teal)" filter="url(#gt)" opacity="0.48"><animateMotion dur="1.8s" repeatCount="indefinite" begin="0.9s"><mpath href="#pb"/></animateMotion></circle>
+    <circle r="3.5" fill="var(--teal)" filter="url(#gt)" opacity="0.72"><animateMotion dur="1.6s" repeatCount="indefinite" begin="0.0s"><mpath href="#pc"/></animateMotion></circle>
+    <circle r="3.5" fill="var(--teal)" filter="url(#gt)" opacity="0.72"><animateMotion dur="1.6s" repeatCount="indefinite" begin="0.4s"><mpath href="#pd"/></animateMotion></circle>
+    <circle r="3.5" fill="var(--teal)" filter="url(#gt)" opacity="0.72"><animateMotion dur="1.6s" repeatCount="indefinite" begin="0.8s"><mpath href="#pe"/></animateMotion></circle>
+    <circle r="3.5" fill="var(--teal)" filter="url(#gt)" opacity="0.72"><animateMotion dur="1.6s" repeatCount="indefinite" begin="1.2s"><mpath href="#pf"/></animateMotion></circle>
+    <circle r="3" fill="var(--gold)" filter="url(#gg)" opacity="0.85"><animateMotion dur="2.2s" repeatCount="indefinite" begin="0.3s"><mpath href="#pg"/></animateMotion></circle>
+
+    <!-- OLIVER BENNETT -->
+    <g class="mn" onclick="tip(event,'OLIVER BENNETT — CO-FOUNDER','Portuguese resident. 50% HoldCo owner. Seeds Fund I as sole LP — generating 8% preferred annual return. The 2% management fee on committed capital flows to ManageCo to finance operations from day one. Also holds direct LP position in portfolio companies alongside Fund I.')">
+      <rect x="28" y="88" width="182" height="90" rx="2" fill="url(#gg2)" stroke="rgba(201,168,76,0.36)" stroke-width="1"/>
+      <rect x="28" y="88" width="2" height="90" fill="var(--gold)"/>
+      <text x="44" y="107" font-family="'Courier Prime'" font-size="7" fill="rgba(201,168,76,0.6)" letter-spacing="1.5">CO-FOUNDER · PT RESIDENT</text>
+      <text x="44" y="130" font-family="'Cormorant Garamond'" font-size="22" fill="#edf2f7" font-weight="300">Oliver</text>
+      <text x="44" y="153" font-family="'Cormorant Garamond'" font-size="22" fill="#edf2f7" font-weight="300" font-style="italic">Bennett</text>
+      <text x="203" y="170" font-family="'Courier Prime'" font-size="11" fill="var(--gold)" text-anchor="end">50%</text>
+    </g>
+
+    <!-- FENTON & PARTNERS LLP -->
+    <g class="mn" onclick="tip(event,'FENTON & PARTNERS LLP — CO-FOUNDER','UK-domiciled LLP. 50% HoldCo ownership held at LLP entity level — allowing flexible profit-sharing within the Fenton partner group at UK level. Tom Fenton leads. Co-GP rights. Carry distributions flow from ManageCo through HoldCo then 50% to this entity.')">
+      <rect x="890" y="88" width="182" height="90" rx="2" fill="url(#gd)" stroke="rgba(237,242,247,0.1)" stroke-width="1"/>
+      <rect x="890" y="88" width="2" height="90" fill="rgba(237,242,247,0.3)"/>
+      <text x="906" y="107" font-family="'Courier Prime'" font-size="7" fill="rgba(237,242,247,0.35)" letter-spacing="1.5">CO-FOUNDER · UK LLP</text>
+      <text x="906" y="130" font-family="'Cormorant Garamond'" font-size="19" fill="#edf2f7" font-weight="300">Fenton &amp;</text>
+      <text x="906" y="153" font-family="'Cormorant Garamond'" font-size="19" fill="#edf2f7" font-weight="300" font-style="italic">Partners LLP</text>
+      <text x="1065" y="170" font-family="'Courier Prime'" font-size="11" fill="rgba(237,242,247,0.52)" text-anchor="end">50%</text>
+    </g>
+
+    <!-- HOLDCO -->
+    <g class="mn" onclick="tip(event,'VERDANTA HOLDINGS — HOLDCO (PORTUGAL)','Pure holding entity. Portuguese SGPS. 50/50 Oliver Bennett / Fenton & Partners LLP. Non-trading — does not receive fees or carry directly. Holds 100% of ManageCo. Portugal domicile required for Oliver\'s tax efficiency, EU regulatory gateway, AIFM licensing access, and EU Taxonomy compliance. Jurisdiction confirmed.')">
+      <rect x="380" y="88" width="340" height="80" rx="2" fill="url(#gh)" stroke="rgba(0,201,177,0.42)" stroke-width="1.5"/>
+      <rect x="380" y="88" width="3" height="80" fill="var(--teal)"/>
+      <rect x="380" y="88" width="340" height="1.5" fill="var(--teal)" opacity="0.45"/>
+      <text x="398" y="108" font-family="'Courier Prime'" font-size="7.5" fill="var(--teal)" letter-spacing="2">TIER 1 · HOLDCO · PORTUGAL · SGPS</text>
+      <text x="398" y="133" font-family="'Cormorant Garamond'" font-size="23" fill="#edf2f7" font-weight="300">Verdanta Holdings</text>
+      <text x="398" y="153" font-family="'Cormorant Garamond'" font-size="12" fill="rgba(237,242,247,0.42)" font-style="italic">50% Oliver Bennett · 50% Fenton &amp; Partners LLP</text>
+    </g>
+
+    <!-- MANAGECO -->
+    <g class="mn" onclick="tip(event,'VERDANTA CAPITAL MANAGEMENT LDA — MANAGECO (PORTUGAL)','Regulated fund management entity. 100% owned by HoldCo. AIFM sub-threshold initially — full AIFM licence at Fund II. Receives ALL management fees (2% p.a. on committed capital across all fund vehicles). Funds exec salaries, compliance, investor relations, platform operations. This entity holds GP interests in all fund vehicles and portfolio company SPVs.')">
+      <rect x="380" y="248" width="340" height="82" rx="2" fill="url(#gd)" stroke="rgba(0,201,177,0.28)" stroke-width="1"/>
+      <rect x="380" y="248" width="3" height="82" fill="rgba(0,201,177,0.6)"/>
+      <text x="398" y="268" font-family="'Courier Prime'" font-size="7.5" fill="rgba(0,201,177,0.65)" letter-spacing="2">TIER 2 · MANAGECO · REGULATED · AIFM · PT</text>
+      <text x="398" y="294" font-family="'Cormorant Garamond'" font-size="22" fill="#edf2f7" font-weight="300">Verdanta Capital Management Lda</text>
+      <text x="398" y="314" font-family="'Cormorant Garamond'" font-size="11" fill="rgba(237,242,247,0.4)" font-style="italic">Fee Recipient · IP Owner · GP of all Fund Vehicles</text>
+    </g>
+
+    <!-- FUND I -->
+    <g class="mn" onclick="tip(event,'VERDANTA FUND I LP — ASSET FINANCE · MIN. £5M','Oliver Bennett seeds as 100% LP. Minimum target £5M — uncapped if appetite exists. Deploys structured ASSET FINANCE (not equity) into pipeline companies: Veridi, Ceriphi, Ignisium Vaso, Live Data Technologies. Returns: 8% preferred annual return to Oliver. 2% management fee to ManageCo funds operations. 3rd party LPs introduced from Fund II onwards.')">
+      <rect x="380" y="410" width="340" height="82" rx="2" fill="url(#gg2)" stroke="rgba(201,168,76,0.32)" stroke-width="1.5"/>
+      <rect x="380" y="410" width="3" height="82" fill="var(--gold)"/>
+      <text x="398" y="430" font-family="'Courier Prime'" font-size="7.5" fill="rgba(201,168,76,0.65)" letter-spacing="2">TIER 3 · FUND I · ASSET FINANCE · MIN. £5M</text>
+      <text x="398" y="456" font-family="'Cormorant Garamond'" font-size="22" fill="#edf2f7" font-weight="300">Verdanta Fund I LP</text>
+      <text x="398" y="476" font-family="'Courier Prime'" font-size="7.5" fill="rgba(201,168,76,0.5)" letter-spacing="0.8">8% PREF RETURN · 20% CARRY · 2% MGMT → MANAGECO · OLI 100%</text>
+    </g>
+
+    <!-- PORTFOLIO COMPANIES — Fund I asset finance targets -->
+    <!-- Veridi -->
+    <g class="mn" onclick="tip(event,'VERIDI — BATTERY TECHNOLOGY','Non-combustible battery systems for commercial and industrial applications. Fund I deploys structured ASSET FINANCE — equipment/asset-backed lending against deployed battery units. Not an equity investment at Fund I stage. Returns secured against battery assets and revenue streams. Potential equity warrant alongside debt at Fund II.')">
+      <rect x="100" y="570" width="208" height="82" rx="2" fill="url(#gs)" stroke="rgba(0,201,177,0.2)" stroke-width="1"/>
+      <rect x="100" y="570" width="2" height="82" fill="var(--teal)" opacity="0.6"/>
+      <text x="116" y="589" font-family="'Courier Prime'" font-size="7" fill="var(--teal)" letter-spacing="1.2">F1 · ASSET FINANCE</text>
+      <text x="116" y="611" font-family="'Cormorant Garamond'" font-size="19" fill="#edf2f7" font-weight="300">Veridi</text>
+      <text x="116" y="628" font-family="'Courier Prime'" font-size="7.5" fill="rgba(237,242,247,0.3)">NON-COMBUSTIBLE BESS</text>
+      <text x="116" y="643" font-family="'Courier Prime'" font-size="7" fill="rgba(0,201,177,0.5)">ASSET-BACKED FINANCE</text>
+    </g>
+
+    <!-- Ceriphi -->
+    <g class="mn" onclick="tip(event,'CERIPHI — DEEP GEOTHERMAL','Geothermal energy from repurposed oil wells. Existing wellbore infrastructure dramatically reduces capex vs. new-drill geothermal. Fund I deploys asset finance against the wellbore infrastructure and generation equipment. Secured lending — hard asset collateral. Strong ESG credentials: zero-emission baseload energy. UKIIF and EU Taxonomy aligned.')">
+      <rect x="318" y="570" width="208" height="82" rx="2" fill="url(#gs)" stroke="rgba(0,201,177,0.2)" stroke-width="1"/>
+      <rect x="318" y="570" width="2" height="82" fill="var(--teal)" opacity="0.6"/>
+      <text x="334" y="589" font-family="'Courier Prime'" font-size="7" fill="var(--teal)" letter-spacing="1.2">F1 · ASSET FINANCE</text>
+      <text x="334" y="611" font-family="'Cormorant Garamond'" font-size="19" fill="#edf2f7" font-weight="300">Ceriphi</text>
+      <text x="334" y="628" font-family="'Courier Prime'" font-size="7.5" fill="rgba(237,242,247,0.3)">DEEP GEOTHERMAL</text>
+      <text x="334" y="643" font-family="'Courier Prime'" font-size="7" fill="rgba(0,201,177,0.5)">REPURPOSED OIL WELLS</text>
+    </g>
+
+    <!-- Ignisium Vaso -->
+    <g class="mn" onclick="tip(event,'IGNISIUM VASO — CONSTRUCTION MATERIALS','Glass concrete long panel building system. Advanced construction material replacing traditional concrete with lower embodied carbon and superior structural properties. Fund I provides asset finance against manufacturing equipment, tooling, and inventory. Revenue-backed lending structure against signed construction contracts.')">
+      <rect x="574" y="570" width="208" height="82" rx="2" fill="url(#gs)" stroke="rgba(0,201,177,0.2)" stroke-width="1"/>
+      <rect x="574" y="570" width="2" height="82" fill="var(--teal)" opacity="0.6"/>
+      <text x="590" y="589" font-family="'Courier Prime'" font-size="7" fill="var(--teal)" letter-spacing="1.2">F1 · ASSET FINANCE</text>
+      <text x="590" y="611" font-family="'Cormorant Garamond'" font-size="16" fill="#edf2f7" font-weight="300">Ignisium Vaso</text>
+      <text x="590" y="628" font-family="'Courier Prime'" font-size="7.5" fill="rgba(237,242,247,0.3)">GLASS CONCRETE PANELS</text>
+      <text x="590" y="643" font-family="'Courier Prime'" font-size="7" fill="rgba(0,201,177,0.5)">CONSTRUCTION MATERIALS</text>
+    </g>
+
+    <!-- Live Data Technologies -->
+    <g class="mn" onclick="tip(event,'LIVE DATA TECHNOLOGIES / UKRI — MICRO DATA CENTRES','Edge micro data centre infrastructure with UKRI backing. Fund I deploys asset finance against data centre hardware, server racks, cooling, and connectivity infrastructure. Hard asset collateral. UKRI co-funding de-risks the initial deployment. Green-powered via co-located BESS (Veridi). Strong synergy across the Fund I portfolio.')">
+      <rect x="790" y="570" width="210" height="82" rx="2" fill="url(#gs)" stroke="rgba(0,201,177,0.2)" stroke-width="1"/>
+      <rect x="790" y="570" width="2" height="82" fill="var(--teal)" opacity="0.6"/>
+      <text x="806" y="589" font-family="'Courier Prime'" font-size="7" fill="var(--teal)" letter-spacing="1.2">F1 · ASSET FINANCE</text>
+      <text x="806" y="607" font-family="'Cormorant Garamond'" font-size="15" fill="#edf2f7" font-weight="300">Live Data / UKRI</text>
+      <text x="806" y="624" font-family="'Courier Prime'" font-size="7.5" fill="rgba(237,242,247,0.3)">MICRO DATA CENTRES</text>
+      <text x="806" y="639" font-family="'Courier Prime'" font-size="7" fill="rgba(0,201,177,0.5)">UKRI CO-FUNDED · EDGE INFRA</text>
+    </g>
+
+    <!-- LEGEND -->
+    <line x1="40" y1="715" x2="76" y2="715" stroke="var(--teal)" stroke-width="1.5" marker-end="url(#at)"/>
+    <text x="84" y="719" font-family="'Courier Prime'" font-size="7.5" fill="rgba(237,242,247,0.28)">Capital / Ownership</text>
+    <line x1="228" y1="715" x2="264" y2="715" stroke="var(--gold)" stroke-width="1.5" stroke-dasharray="4,3" marker-end="url(#ag)"/>
+    <text x="272" y="719" font-family="'Courier Prime'" font-size="7.5" fill="rgba(237,242,247,0.28)">Mgmt Fees / Seed</text>
+    <line x1="428" y1="715" x2="464" y2="715" stroke="rgba(237,242,247,0.2)" stroke-width="1" stroke-dasharray="3,5"/>
+    <text x="472" y="719" font-family="'Courier Prime'" font-size="7.5" fill="rgba(237,242,247,0.28)">Future / 3rd Party LP</text>
+    <circle r="4" cx="660" cy="715" fill="var(--teal)" filter="url(#gt)"/>
+    <text x="672" y="719" font-family="'Courier Prime'" font-size="7.5" fill="rgba(237,242,247,0.28)">Animated Flow — Click nodes for detail</text>
+  </svg>
+</div>
+
+<!-- TIER STRUCTURE -->
+<div class="slabel">Group Structure by Tier</div>
+<div class="tiers fu">
+  <div class="glass tier-row">
+    <div class="tb"><div class="tb-num">0</div><div class="tb-lbl">Founders</div></div>
+    <div class="tc">
+      <div class="tc-name">Oliver Bennett &nbsp;·&nbsp; Fenton & Partners LLP</div>
+      <div class="tc-sub">50 / 50 Co-Founders</div>
+      <div class="tc-desc">Oliver Bennett (Portuguese resident) holds 50% of HoldCo individually. Fenton & Partners LLP (UK) holds the other 50% at entity level — enabling flexible profit distribution within the Fenton partner group under UK LLP rules. The LLP structure sits beneath Fenton and friends, with the HoldCo stake held by the LLP entity rather than any individual partner.</div>
+      <div class="tags"><span class="tag">Oliver Bennett — PT Resident</span><span class="tag">Fenton & Partners LLP — UK</span><span class="tag">50 / 50 HoldCo</span></div>
+    </div>
+  </div>
+  <div class="conn-v"></div>
+  <div class="glass tier-row">
+    <div class="tb"><div class="tb-num">1</div><div class="tb-lbl">HoldCo</div></div>
+    <div class="tc">
+      <div class="tc-name">Verdanta Holdings (Portugal — SGPS)</div>
+      <div class="tc-sub">Tier 1 · Parent · EU Domicile · Confirmed Portugal</div>
+      <div class="tc-desc">Pure holding entity. Non-trading. Owns 100% of ManageCo. Portuguese SGPS structure. Jurisdiction confirmed as Portugal — required for Oliver's tax efficiency, EU regulatory access, AIFM licensing, and EU Taxonomy compliance for LP distribution.</div>
+      <div class="tags"><span class="tag">SGPS Portugal</span><span class="tag">Non-Trading</span><span class="tag">EU Gateway</span><span class="tag">AIFM Access</span></div>
+    </div>
+  </div>
+  <div class="conn-v"></div>
+  <div class="glass tier-row">
+    <div class="tb"><div class="tb-num">2</div><div class="tb-lbl">ManageCo</div></div>
+    <div class="tc">
+      <div class="tc-name">Verdanta Capital Management Lda (Portugal)</div>
+      <div class="tc-sub">Tier 2 · AIFM Regulated · Fee Recipient · GP of all vehicles</div>
+      <div class="tc-desc">The regulated fund management entity. 100% owned by HoldCo. Receives all management fees (2% p.a. on committed capital) from all fund vehicles — funding executive salaries, compliance, legal, and platform operations. Holds GP interest in all fund vehicles. Sub-threshold AIFM initially; full licence at Fund II minimum target.</div>
+      <div class="tags"><span class="tag">Portugal Lda</span><span class="tag">AIFM Licensed</span><span class="tag">Fee Recipient</span><span class="tag">GP Interest</span><span class="tag">IP Owner</span></div>
+    </div>
+  </div>
+  <div class="conn-v"></div>
+  <div class="glass tier-row">
+    <div class="tb"><div class="tb-num">3</div><div class="tb-lbl">Funds</div></div>
+    <div class="tc g">
+      <div class="tc-name">Fund I (Asset Finance) · Fund II (Scale Debt) · Fund III (M&amp;A)</div>
+      <div class="tc-sub">Tier 3 · LP Vehicles · Minimum Targets — Uncapped</div>
+      <div class="tc-desc">Three sequential fund vintages. All stated sizes are minimums — funds may be larger subject to LP appetite. Fund I: Oliver seeds 100%, asset finance only. Fund II &amp; III: 3rd party institutional LPs and family offices introduced. ManageCo holds GP interest. All management fees route to ManageCo regardless of fund size.</div>
+      <div class="tags"><span class="tag g">Fund I · Min. £5M · Asset Finance</span><span class="tag g">Fund II · Min. £20M · Scale Debt</span><span class="tag g">Fund III · Min. £50M · M&amp;A</span></div>
+    </div>
+  </div>
+  <div class="conn-v"></div>
+  <div class="glass tier-row">
+    <div class="tb"><div class="tb-num">4</div><div class="tb-lbl">Portfolio</div></div>
+    <div class="tc">
+      <div class="tc-name">Veridi · Ceriphi · Ignisium Vaso · Live Data / UKRI</div>
+      <div class="tc-sub">Tier 4 · Fund I Asset Finance Targets · Clean Technology</div>
+      <div class="tc-desc">Four pipeline companies receiving structured asset finance from Fund I. Not equity at this stage — structured loans and asset-backed lending secured against hardware, infrastructure, and revenue. Equity warrants and scale capital introduced at Fund II. M&amp;A and majority acquisition mechanics available at Fund III. SPV splits and individual ticket sizes subject to further review.</div>
+      <div class="tags"><span class="tag">Veridi — BESS</span><span class="tag">Ceriphi — Geothermal</span><span class="tag">Ignisium Vaso — Construction</span><span class="tag">Live Data / UKRI — Data Centres</span></div>
+    </div>
+  </div>
+</div>
+
+<!-- FUND PROGRAMME -->
+<div class="slabel">Fund Programme — Minimum Targets, Uncapped</div>
+<div class="fund-prog fu">
+
+  <!-- FUND I -->
+  <div class="glass fp f1">
+    <div class="fp-left">
+      <div class="fp-fund-num">Fund I · Asset Finance</div>
+      <div class="fp-fund-name">Verdanta Fund I LP</div>
+      <div class="fp-fund-size">Min. £5M</div>
+      <div class="fp-fund-min">Minimum target · uncapped subject to appetite</div>
+      <div class="fp-terms">
+        <div class="fp-term">LP Capital<span>Oliver Bennett — 100% at launch</span></div>
+        <div class="fp-term">Return<span>8% preferred annual return to Oli</span></div>
+        <div class="fp-term">Mgmt Fee<span>2% p.a. → ManageCo (funds ops)</span></div>
+        <div class="fp-term">Carry<span>20% above 8% hurdle</span></div>
+        <div class="fp-term">Strategy<span>Structured asset finance · not equity</span></div>
+        <div class="fp-term">3rd Party LPs<span>Fund II onwards</span></div>
+      </div>
+    </div>
+    <div class="fp-right">
+      <div class="fp-right-label">Fund I — Pipeline Asset Finance Targets</div>
+      <div class="fp-companies">
+        <div class="glass fpc">
+          <div class="fpc-name">Veridi</div>
+          <div class="fpc-sector">Non-Combustible Battery · BESS</div>
+          <div class="fpc-desc">Asset finance against deployed battery units and grid-connection equipment. Revenue-secured lending. Hard asset collateral.</div>
+          <div class="fpc-caveat">MIN. INVESTMENT TBC · ASSET-BACKED</div>
+        </div>
+        <div class="glass fpc">
+          <div class="fpc-name">Ceriphi</div>
+          <div class="fpc-sector">Deep Geothermal · Oil Well Repurposing</div>
+          <div class="fpc-desc">Secured lending against wellbore infrastructure and generation equipment. Existing asset base reduces collateral risk significantly.</div>
+          <div class="fpc-caveat">MIN. INVESTMENT TBC · SECURED LENDING</div>
+        </div>
+        <div class="glass fpc">
+          <div class="fpc-name">Ignisium Vaso</div>
+          <div class="fpc-sector">Glass Concrete Long Panel · Construction</div>
+          <div class="fpc-desc">Asset finance against manufacturing equipment and tooling. Revenue-backed against signed construction contracts.</div>
+          <div class="fpc-caveat">MIN. INVESTMENT TBC · REVENUE-BACKED</div>
+        </div>
+        <div class="glass fpc">
+          <div class="fpc-name">Live Data / UKRI</div>
+          <div class="fpc-sector">Micro Data Centres · Edge Infrastructure</div>
+          <div class="fpc-desc">Finance against data centre hardware, racks, cooling, connectivity. UKRI co-funding de-risks deployment. Hard asset collateral.</div>
+          <div class="fpc-caveat">MIN. INVESTMENT TBC · UKRI CO-FUNDED</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- FUND II -->
+  <div class="glass fp f2">
+    <div class="fp-left" style="border-left:3px solid var(--gold);">
+      <div class="fp-fund-num" style="color:var(--gold);">Fund II · Scale Debt Capital</div>
+      <div class="fp-fund-name">Verdanta Fund II LP</div>
+      <div class="fp-fund-size" style="color:var(--gold);">Min. £20M</div>
+      <div class="fp-fund-min">Minimum target · uncapped subject to appetite</div>
+      <div class="fp-terms">
+        <div class="fp-term" style="color:var(--mid);"><span style="color:var(--gold);">LP Capital</span> 3rd party institutional LPs + family offices</div>
+        <div class="fp-term" style="color:var(--mid);"><span style="color:var(--gold);">Strategy</span> Scale debt · expand loan book · equity warrants</div>
+        <div class="fp-term" style="color:var(--mid);"><span style="color:var(--gold);">Mgmt Fee</span> 2% p.a. → ManageCo</div>
+        <div class="fp-term" style="color:var(--mid);"><span style="color:var(--gold);">Carry</span> 20% above 8% hurdle</div>
+        <div class="fp-term" style="color:var(--mid);"><span style="color:var(--gold);">AIFM</span> Full licence at ManageCo level</div>
+      </div>
+    </div>
+    <div class="fp-right">
+      <div class="fp-right-label" style="color:var(--gold);">Fund II — Strategy</div>
+      <div class="fp-companies">
+        <div class="glass fpc g">
+          <div class="fpc-name">Scale Existing Portfolio</div>
+          <div class="fpc-sector" style="color:var(--gold);">Proven Fund I Companies</div>
+          <div class="fpc-desc">Expanded debt capital facility to Fund I portfolio companies demonstrating performance. Larger ticket sizes. Potential equity warrant conversion alongside continued debt deployment.</div>
+          <div class="fpc-caveat" style="color:rgba(201,168,76,0.45);">MIN. TICKET TBC · SCALE DEBT</div>
+        </div>
+        <div class="glass fpc g">
+          <div class="fpc-name">New Portfolio Additions</div>
+          <div class="fpc-sector" style="color:var(--gold);">Expanded Pipeline</div>
+          <div class="fpc-desc">Broaden into adjacent clean technology, energy infrastructure, and green construction companies. Same debt finance mechanics. 3rd party LP capital enables significantly larger individual ticket sizes.</div>
+          <div class="fpc-caveat" style="color:rgba(201,168,76,0.45);">MIN. TICKET TBC · CLEAN TECH</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- FUND III -->
+  <div class="glass fp f3">
+    <div class="fp-left" style="border-left:3px solid var(--gold);">
+      <div class="fp-fund-num" style="color:var(--gold);">Fund III · Mergers &amp; Acquisitions</div>
+      <div class="fp-fund-name">Verdanta Ventures LP</div>
+      <div class="fp-fund-size" style="color:var(--gold);">Min. £50M</div>
+      <div class="fp-fund-min">Minimum target · uncapped subject to appetite</div>
+      <div class="fp-terms">
+        <div class="fp-term" style="color:var(--mid);"><span style="color:var(--gold);">LP Capital</span> Institutional LPs · pension · sovereign wealth</div>
+        <div class="fp-term" style="color:var(--mid);"><span style="color:var(--gold);">Strategy</span> M&amp;A · majority stakes · sector consolidation</div>
+        <div class="fp-term" style="color:var(--mid);"><span style="color:var(--gold);">Target MOIC</span> 3.0× gross</div>
+        <div class="fp-term" style="color:var(--mid);"><span style="color:var(--gold);">Target IRR</span> 22%+ net</div>
+        <div class="fp-term" style="color:var(--mid);"><span style="color:var(--gold);">Carry</span> 25% above 1.5× DPI</div>
+        <div class="fp-term" style="color:var(--mid);"><span style="color:var(--gold);">Fund Life</span> 7 years</div>
+      </div>
+    </div>
+    <div class="fp-right">
+      <div class="fp-right-label" style="color:var(--gold);">Fund III — M&amp;A Strategy</div>
+      <div class="fp-companies" style="grid-template-columns:1fr;">
+        <div class="glass fpc g">
+          <div class="fpc-name">Acquisition-Led Consolidation</div>
+          <div class="fpc-sector" style="color:var(--gold);">Majority Stakes · Sector Roll-Up · Strategic M&amp;A</div>
+          <div class="fpc-desc">Acquire majority or controlling stakes in proven clean technology, energy infrastructure, and green construction companies. Leverage Fund I and II data and operational insight to underwrite acquisitions with proprietary advantage. Build platform businesses through sector consolidation. Minimum individual acquisition ticket subject to opportunity. Fund size uncapped — will scale with institutional LP appetite.</div>
+          <div class="fpc-caveat" style="color:rgba(201,168,76,0.45);">MIN. ACQUISITION TICKET TBC · MAJORITY CONTROL · FUND UNCAPPED</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+</div>
+
+<!-- PIPELINE COMPANY DETAIL -->
+<div class="slabel">Fund I Pipeline — Company Profiles</div>
+<div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:52px;" class="fu">
+
+  <div class="glass" style="padding:28px 24px;position:relative;overflow:hidden;">
+    <div style="position:absolute;top:0;left:0;right:0;height:2px;background:linear-gradient(to right,var(--teal),transparent);"></div>
+    <div style="font-family:var(--mono);font-size:8px;letter-spacing:0.25em;color:var(--teal);text-transform:uppercase;margin-bottom:14px;">01 · Battery Technology</div>
+    <div style="font-family:var(--serif);font-size:30px;font-weight:300;color:var(--white);margin-bottom:4px;">Veridi</div>
+    <div style="font-family:var(--mono);font-size:8px;letter-spacing:0.18em;color:var(--teal);text-transform:uppercase;margin-bottom:16px;">Non-Combustible Battery Systems</div>
+    <div style="font-size:13px;font-weight:300;color:var(--white-d);line-height:1.75;margin-bottom:18px;">Non-combustible battery technology for commercial and industrial BESS deployment. Addresses the critical safety liability of conventional lithium-ion batteries — particularly relevant for indoor and high-density building applications. Fund I provides structured asset finance secured against deployed battery units and associated grid infrastructure. Synergy with micro data centre cooling and power management across the Fund I portfolio.</div>
+    <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:8px;">
+      <div style="background:rgba(0,201,177,0.05);border:1px solid rgba(0,201,177,0.1);padding:12px 14px;"><div style="font-family:var(--serif);font-size:20px;font-weight:300;color:var(--teal);line-height:1;margin-bottom:3px;">BESS</div><div style="font-family:var(--mono);font-size:7px;letter-spacing:0.1em;color:var(--mid);text-transform:uppercase;">Technology</div></div>
+      <div style="background:rgba(0,201,177,0.05);border:1px solid rgba(0,201,177,0.1);padding:12px 14px;"><div style="font-family:var(--serif);font-size:20px;font-weight:300;color:var(--teal);line-height:1;margin-bottom:3px;">0 fire</div><div style="font-family:var(--mono);font-size:7px;letter-spacing:0.1em;color:var(--mid);text-transform:uppercase;">Combustion risk</div></div>
+      <div style="background:rgba(0,201,177,0.05);border:1px solid rgba(0,201,177,0.1);padding:12px 14px;"><div style="font-family:var(--serif);font-size:20px;font-weight:300;color:var(--teal);line-height:1;margin-bottom:3px;">F1</div><div style="font-family:var(--mono);font-size:7px;letter-spacing:0.1em;color:var(--mid);text-transform:uppercase;">Asset finance</div></div>
+    </div>
+    <div style="font-family:var(--mono);font-size:8px;letter-spacing:0.1em;color:rgba(0,201,177,0.4);margin-top:14px;padding-top:12px;border-top:1px solid rgba(0,201,177,0.08);">FUND I: ASSET FINANCE · MIN. TICKET TBC · EQUITY WARRANT AT FUND II</div>
+  </div>
+
+  <div class="glass" style="padding:28px 24px;position:relative;overflow:hidden;">
+    <div style="position:absolute;top:0;left:0;right:0;height:2px;background:linear-gradient(to right,var(--teal),transparent);"></div>
+    <div style="font-family:var(--mono);font-size:8px;letter-spacing:0.25em;color:var(--teal);text-transform:uppercase;margin-bottom:14px;">02 · Geothermal Energy</div>
+    <div style="font-family:var(--serif);font-size:30px;font-weight:300;color:var(--white);margin-bottom:4px;">Ceriphi</div>
+    <div style="font-family:var(--mono);font-size:8px;letter-spacing:0.18em;color:var(--teal);text-transform:uppercase;margin-bottom:16px;">Deep Geothermal · Repurposed Oil Wells</div>
+    <div style="font-size:13px;font-weight:300;color:var(--white-d);line-height:1.75;margin-bottom:18px;">Deep geothermal energy extraction using repurposed oil and gas wellbores. Existing wellbore infrastructure dramatically reduces capital expenditure compared to new-drill geothermal — delivering baseload zero-emission energy at significantly lower development cost. Fund I provides secured asset finance against the wellbore and generation equipment as hard asset collateral. EU Taxonomy and UKIIF aligned. Strong ESG credentials for institutional LP reporting.</div>
+    <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:8px;">
+      <div style="background:rgba(0,201,177,0.05);border:1px solid rgba(0,201,177,0.1);padding:12px 14px;"><div style="font-family:var(--serif);font-size:20px;font-weight:300;color:var(--teal);line-height:1;margin-bottom:3px;">24/7</div><div style="font-family:var(--mono);font-size:7px;letter-spacing:0.1em;color:var(--mid);text-transform:uppercase;">Baseload energy</div></div>
+      <div style="background:rgba(0,201,177,0.05);border:1px solid rgba(0,201,177,0.1);padding:12px 14px;"><div style="font-family:var(--serif);font-size:20px;font-weight:300;color:var(--teal);line-height:1;margin-bottom:3px;">0 CO₂</div><div style="font-family:var(--mono);font-size:7px;letter-spacing:0.1em;color:var(--mid);text-transform:uppercase;">Operational emissions</div></div>
+      <div style="background:rgba(0,201,177,0.05);border:1px solid rgba(0,201,177,0.1);padding:12px 14px;"><div style="font-family:var(--serif);font-size:20px;font-weight:300;color:var(--teal);line-height:1;margin-bottom:3px;">F1</div><div style="font-family:var(--mono);font-size:7px;letter-spacing:0.1em;color:var(--mid);text-transform:uppercase;">Asset finance</div></div>
+    </div>
+    <div style="font-family:var(--mono);font-size:8px;letter-spacing:0.1em;color:rgba(0,201,177,0.4);margin-top:14px;padding-top:12px;border-top:1px solid rgba(0,201,177,0.08);">FUND I: SECURED ASSET FINANCE · WELLBORE COLLATERAL · EU TAXONOMY ALIGNED</div>
+  </div>
+
+  <div class="glass" style="padding:28px 24px;position:relative;overflow:hidden;">
+    <div style="position:absolute;top:0;left:0;right:0;height:2px;background:linear-gradient(to right,var(--teal),transparent);"></div>
+    <div style="font-family:var(--mono);font-size:8px;letter-spacing:0.25em;color:var(--teal);text-transform:uppercase;margin-bottom:14px;">03 · Construction Materials</div>
+    <div style="font-family:var(--serif);font-size:30px;font-weight:300;color:var(--white);margin-bottom:4px;">Ignisium Vaso</div>
+    <div style="font-family:var(--mono);font-size:8px;letter-spacing:0.18em;color:var(--teal);text-transform:uppercase;margin-bottom:16px;">Glass Concrete Long Panel · Low-Carbon Construction</div>
+    <div style="font-size:13px;font-weight:300;color:var(--white-d);line-height:1.75;margin-bottom:18px;">Glass concrete long panel building system — an advanced low-embodied-carbon construction material replacing conventional poured concrete and traditional panel systems. Superior structural properties, faster on-site assembly, and significantly reduced embodied carbon per square metre. Fund I provides asset finance against manufacturing equipment, tooling, and production inventory, with revenue-backed lending structured against signed construction contracts and order book.</div>
+    <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:8px;">
+      <div style="background:rgba(0,201,177,0.05);border:1px solid rgba(0,201,177,0.1);padding:12px 14px;"><div style="font-family:var(--serif);font-size:20px;font-weight:300;color:var(--teal);line-height:1;margin-bottom:3px;">Low</div><div style="font-family:var(--mono);font-size:7px;letter-spacing:0.1em;color:var(--mid);text-transform:uppercase;">Embodied carbon</div></div>
+      <div style="background:rgba(0,201,177,0.05);border:1px solid rgba(0,201,177,0.1);padding:12px 14px;"><div style="font-family:var(--serif);font-size:20px;font-weight:300;color:var(--teal);line-height:1;margin-bottom:3px;">Panel</div><div style="font-family:var(--mono);font-size:7px;letter-spacing:0.1em;color:var(--mid);text-transform:uppercase;">System type</div></div>
+      <div style="background:rgba(0,201,177,0.05);border:1px solid rgba(0,201,177,0.1);padding:12px 14px;"><div style="font-family:var(--serif);font-size:20px;font-weight:300;color:var(--teal);line-height:1;margin-bottom:3px;">F1</div><div style="font-family:var(--mono);font-size:7px;letter-spacing:0.1em;color:var(--mid);text-transform:uppercase;">Asset finance</div></div>
+    </div>
+    <div style="font-family:var(--mono);font-size:8px;letter-spacing:0.1em;color:rgba(0,201,177,0.4);margin-top:14px;padding-top:12px;border-top:1px solid rgba(0,201,177,0.08);">FUND I: EQUIPMENT FINANCE · REVENUE-BACKED · CONTRACT ORDER BOOK SECURED</div>
+  </div>
+
+  <div class="glass" style="padding:28px 24px;position:relative;overflow:hidden;">
+    <div style="position:absolute;top:0;left:0;right:0;height:2px;background:linear-gradient(to right,var(--teal),transparent);"></div>
+    <div style="font-family:var(--mono);font-size:8px;letter-spacing:0.25em;color:var(--teal);text-transform:uppercase;margin-bottom:14px;">04 · Data Infrastructure</div>
+    <div style="font-family:var(--serif);font-size:30px;font-weight:300;color:var(--white);margin-bottom:4px;">Live Data / UKRI</div>
+    <div style="font-family:var(--mono);font-size:8px;letter-spacing:0.18em;color:var(--teal);text-transform:uppercase;margin-bottom:16px;">Micro Data Centres · UKRI Co-Funded · Edge Infrastructure</div>
+    <div style="font-size:13px;font-weight:300;color:var(--white-d);line-height:1.75;margin-bottom:18px;">Edge micro data centre infrastructure backed by UKRI co-funding. Distributed compute and storage nodes deployed at or near source — reducing latency, improving data sovereignty, and enabling AI inference at the edge. UKRI backing provides government-validated technology risk mitigation alongside the Verdanta asset finance facility. Co-located with Veridi BESS units for green-powered, resilient operation. Strong synergy across the Fund I portfolio — Veridi provides power, Ceriphi provides baseload energy, Ignisium Vaso provides the built environment.</div>
+    <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:8px;">
+      <div style="background:rgba(0,201,177,0.05);border:1px solid rgba(0,201,177,0.1);padding:12px 14px;"><div style="font-family:var(--serif);font-size:20px;font-weight:300;color:var(--teal);line-height:1;margin-bottom:3px;">Edge</div><div style="font-family:var(--mono);font-size:7px;letter-spacing:0.1em;color:var(--mid);text-transform:uppercase;">Infrastructure</div></div>
+      <div style="background:rgba(0,201,177,0.05);border:1px solid rgba(0,201,177,0.1);padding:12px 14px;"><div style="font-family:var(--serif);font-size:20px;font-weight:300;color:var(--teal);line-height:1;margin-bottom:3px;">UKRI</div><div style="font-family:var(--mono);font-size:7px;letter-spacing:0.1em;color:var(--mid);text-transform:uppercase;">Co-funded</div></div>
+      <div style="background:rgba(0,201,177,0.05);border:1px solid rgba(0,201,177,0.1);padding:12px 14px;"><div style="font-family:var(--serif);font-size:20px;font-weight:300;color:var(--teal);line-height:1;margin-bottom:3px;">F1</div><div style="font-family:var(--mono);font-size:7px;letter-spacing:0.1em;color:var(--mid);text-transform:uppercase;">Asset finance</div></div>
+    </div>
+    <div style="font-family:var(--mono);font-size:8px;letter-spacing:0.1em;color:rgba(0,201,177,0.4);margin-top:14px;padding-top:12px;border-top:1px solid rgba(0,201,177,0.08);">FUND I: HARDWARE ASSET FINANCE · UKRI CO-FUNDED · HARD ASSET COLLATERAL</div>
+  </div>
+
+</div>
+
+<!-- FEE WATERFALL -->
+<div class="slabel">Management Fee Waterfall</div>
+<div class="fee-flow fu">
+  <div class="glass ff">
+    <div class="ff-lbl">All funds</div>
+    <div><div class="ff-name">Fund I LP + Fund II LP + Fund III LP — all vehicles</div><div class="ff-detail">Each fund vehicle charges 2% p.a. management fee on committed capital, deducted before LP distributions. Applies regardless of fund size — if funds exceed their minimum targets, fee income scales proportionally.</div></div>
+    <div class="ff-amt">2% p.a.</div>
+  </div>
+  <div class="ff-arr"><div class="ff-arr-line"></div></div>
+  <div class="glass ff g">
+    <div class="ff-lbl">Routes to</div>
+    <div><div class="ff-name">Verdanta Capital Management Lda — ManageCo (Portugal)</div><div class="ff-detail">100% of management fees route to ManageCo. Funds: executive salaries, AIFM compliance, investor relations, legal counsel, and platform operations. Self-financing from Fund I day one — Oliver's 2% fee on his own commitment funds the management company without external seed capital.</div></div>
+    <div class="ff-amt" style="color:var(--gold);">↑ All fees</div>
+  </div>
+  <div class="ff-arr"><div class="ff-arr-line"></div></div>
+  <div class="glass ff">
+    <div class="ff-lbl">Carry</div>
+    <div><div class="ff-name">GP Carry — ManageCo → HoldCo → 50/50 to founders</div><div class="ff-detail">Fund I/II: 20% carry above 8% preferred return. Fund III: 25% carry above 1.5× DPI. Distributed through ManageCo to HoldCo, then split 50/50: Oliver Bennett and Fenton & Partners LLP.</div></div>
+    <div class="ff-amt">20–25%</div>
+  </div>
+</div>
+
+<!-- OPEN ITEMS -->
+<div class="slabel">Open Items for Resolution</div>
+<div class="oi-grid fu">
+  <div class="glass oi"><div class="oi-badge g">⟡ Confirmed — Portugal</div><div class="oi-text">HoldCo (SGPS) and ManageCo (Lda) both Portuguese registered. Driven by Oliver's PT residency, EU regulatory requirements, AIFM licensing, and EU Taxonomy compliance. Sub-threshold AIFM initially at ManageCo; full licence at Fund II minimum.</div></div>
+  <div class="glass oi"><div class="oi-badge t">◎ Pending — Individual Ticket Sizes</div><div class="oi-text">Minimum and target investment ticket sizes per pipeline company (Veridi, Ceriphi, Ignisium Vaso, Live Data) within Fund I to be determined following financial review of each company. Currently marked TBC throughout all documents.</div></div>
+  <div class="glass oi"><div class="oi-badge g">⟡ Confirmed — Fund Mechanics</div><div class="oi-text">Fund I: asset finance only, Oliver 100% LP. Fund II: scale debt capital, 3rd party LPs introduced. Fund III: M&A, majority stakes, institutional LPs. All fund sizes are minimums — uncapped subject to LP appetite. Confirmed.</div></div>
+  <div class="glass oi"><div class="oi-badge t">◎ Pending — Brand Name</div><div class="oi-text">Verdanta vs Vedanta — decision pending. Verdanta recommended: Vedanta is a FTSE-listed mining conglomerate creating institutional investor confusion. Verdanta is a clean coinage from the same Latin root (viridis) with no brand conflict.</div></div>
+</div>
+
+<div class="disc">This document is a draft structuring memorandum for discussion between Oliver Bennett and Fenton & Partners LLP only. It does not constitute a prospectus, offering document, or invitation to invest. All fund sizes are stated minimums and may be exceeded subject to LP appetite. All ticket sizes marked TBC are indicative and subject to individual company financial review. Verdanta Capital — Draft v1.2, April 2026.</div>
+
+</div>
+
+<script>
+const tt=document.getElementById('tt');
+let th;
+function tip(e,title,text){
+  clearTimeout(th);
+  const wrap=document.querySelector('.map-wrap');
+  const r=wrap.getBoundingClientRect();
+  const x=e.clientX-r.left+14,y=e.clientY-r.top+10;
+  tt.innerHTML=`<strong>${title}</strong>${text}`;
+  tt.style.left=Math.min(x,wrap.offsetWidth-295)+'px';
+  tt.style.top=Math.max(y-100,8)+'px';
+  tt.classList.add('show');
+  th=setTimeout(()=>tt.classList.remove('show'),5500);
+}
+document.addEventListener('click',e=>{if(!e.target.closest('.mn'))tt.classList.remove('show');});
+const obs=new IntersectionObserver(entries=>{
+  entries.forEach((en,i)=>{if(en.isIntersecting)setTimeout(()=>en.target.classList.add('vis'),i*55);});
+},{threshold:0.07});
+document.querySelectorAll('.fu').forEach(el=>obs.observe(el));
+</script>
+</body>
+</html>
